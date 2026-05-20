@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pescador do Sul — Pesca Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a3a2a;
+    --verde-medio: #2d5e3e;
+    --verde-claro: #4a8c5c;
+    --areia: #f5ede0;
+    --areia-escura: #e8d5b7;
+    --marrom: #8b5e3c;
+    --agua: #1d6b8c;
+    --agua-claro: #2d8fb5;
+    --dourado: #c9913a;
+    --texto: #1a1a1a;
+    --texto-claro: #4a4a4a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--areia);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(26, 58, 42, 0.95);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--areia);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--dourado); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    color: var(--areia-escura);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--dourado); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(26,58,42,0.7) 0%, rgba(29,107,140,0.5) 60%, rgba(29,107,140,0.8) 100%),
+      url('https://images.unsplash.com/photo-1504469719842-39ceef98f89e?w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,145,58,0.6);
+    color: var(--dourado);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--dourado);
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(245,237,224,0.85);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .btn-primary {
+    background: var(--dourado);
+    color: var(--verde);
+    padding: 0.9rem 2.2rem;
+    border-radius: 0.25rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #e0a84a; transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.3);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%,100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.5); }
+  }
+
+  /* ── SEÇÕES GERAIS ── */
+  section { padding: 5rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--verde);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--texto-claro);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── SOBRE ── */
+  .sobre { background: #fff; }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .sobre-img {
+    position: relative;
+  }
+
+  .sobre-img img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 0.25rem;
+    display: block;
+  }
+
+  .sobre-img-tag {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--verde);
+    color: var(--areia);
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .sobre-img-tag strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--dourado);
+    line-height: 1;
+  }
+
+  .sobre-img-tag span {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .sobre-content { padding-bottom: 2rem; }
+
+  .sobre-lista {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sobre-lista li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--texto-claro);
+  }
+
+  .sobre-lista li::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--dourado);
+    flex-shrink: 0;
+  }
+
+  /* ── MODALIDADES ── */
+  .modalidades { background: var(--areia); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-tag {
+    display: inline-block;
+    background: var(--areia);
+    color: var(--marrom);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--verde);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--texto-claro);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── DICAS ── */
+  .dicas { background: var(--verde); }
+
+  .dicas .section-label { color: var(--dourado); }
+  .dicas .section-title { color: var(--areia); }
+  .dicas .section-sub { color: rgba(245,237,224,0.7); }
+
+  .dicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .dica {
+    border-top: 2px solid var(--dourado);
+    padding-top: 1.5rem;
+  }
+
+  .dica-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(201,145,58,0.3);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .dica h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--areia);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .dica p {
+    font-size: 0.875rem;
+    color: rgba(245,237,224,0.65);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── ESPÉCIES ── */
+  .especies { background: #fff; }
+
+  .especies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .especie {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px solid var(--areia-escura);
+    border-radius: 0.25rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .especie:hover { border-color: var(--verde-claro); background: var(--areia); }
+
+  .especie-emoji { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+
+  .especie h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--verde);
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+  }
+
+  .especie p {
+    font-size: 0.8rem;
+    color: var(--texto-claro);
+    font-weight: 300;
+  }
+
+  /* ── CONTATO ── */
+  .contato { background: var(--areia); }
+
+  .contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .contato-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--verde);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .contato-info p {
+    font-size: 0.95rem;
+    color: var(--texto-claro);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .contato-detalhe {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--texto-claro);
+    margin-bottom: 0.75rem;
+  }
+
+  .contato-detalhe strong { color: var(--verde); font-weight: 600; }
+
+  form { display: flex; flex-direction: column; gap: 1rem; }
+
+  form input, form textarea, form select {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--areia-escura);
+    border-radius: 0.25rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: #fff;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  form input:focus, form textarea:focus, form select:focus {
+    border-color: var(--verde-claro);
+  }
+
+  form textarea { resize: vertical; min-height: 120px; }
+
+  form button {
+    background: var(--verde);
+    color: var(--areia);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 0.25rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  form button:hover { background: var(--verde-medio); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--verde);
+    padding: 2.5rem;
+    text-align: center;
+    color: rgba(245,237,224,0.5);
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: var(--dourado); }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .sobre-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .sobre-img-tag { bottom: 1rem; right: 1rem; }
+    .contato-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">Pescador do <span>Sul</span></a>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#modalidades">Modalidades</a></li>
+    <li><a href="#dicas">Dicas</a></li>
+    <li><a href="#especies">Espécies</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-badge">Pesca artesanal do sul do Brasil</span>
+  <h1>A arte de <em>pescar</em> começa aqui</h1>
+  <p>Dicas, técnicas e histórias para quem vive a pesca com paixão — dos rios de Santa Catarina às lagoas do Rio Grande.</p>
+  <a href="#modalidades" class="btn-primary">Explorar modalidades</a>
+  <div class="hero-scroll"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-img">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Pescador ao amanhecer">
+        <div class="sobre-img-tag">
+          <strong>15+</strong>
+          <span>anos de pesca</span>
+        </div>
+      </div>
+      <div class="sobre-content">
+        <p class="section-label">Quem somos</p>
+        <h2 class="section-title">Nascidos à beira do rio</h2>
+        <p class="section-sub">Somos apaixonados pela pesca artesanal, pela paciência do anzol e pela emoção da fisgada. Este espaço é para quem respeita a natureza e ama o esporte.</p>
+        <ul class="sobre-lista">
+          <li>Dicas práticas para iniciantes e experientes</li>
+          <li>Foco em pesca sustentável e respeito à natureza</li>
+          <li>Espécies nativas dos rios e lagoas do sul</li>
+          <li>Comunidade ativa de pescadores</li>
+          <li>Informações sobre locais e épocas ideais</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALIDADES -->
+<section class="modalidades" id="modalidades">
+  <div class="container">
+    <p class="section-label">O que oferecemos</p>
+    <h2 class="section-title">Modalidades de pesca</h2>
+    <p class="section-sub">Do rio à lagoa, cada modalidade tem seu charme e técnica. Descubra qual combina mais com você.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1534481016308-0fca71578ae5?w=600&q=80" alt="Pesca de rio">
+        <div class="card-body">
+          <span class="card-tag">Rio</span>
+          <h3>Pesca de Fundo</h3>
+          <p>Técnica clássica para capturar traíras, bagres e surubins. Ideal para rios de corrente moderada com fundo pedregoso.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img class="card-img" src="data:image/jpeg;base64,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" alt="Pesca com fly">
+        <div class="card-body">
+          <span class="card-tag">Mosca</span>
+          <h3>Fly Fishing</h3>
+          <p>A arte de lançar moscas artificiais. Muito popular nos rios frios da Serra Gaúcha e de Santa Catarina.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Pesca em lagoa">
+        <div class="card-body">
+          <span class="card-tag">Lagoa</span>
+          <h3>Pesca na Lagoa</h3>
+          <p>Tranquilidade e beleza natural nas lagoas do litoral. Ótima para tucunaré, tilápia e corvina.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DICAS -->
+<section class="dicas" id="dicas">
+  <div class="container">
+    <p class="section-label">Conhecimento</p>
+    <h2 class="section-title">Dicas essenciais</h2>
+    <p class="section-sub">Aprenda com quem vive a pesca todos os dias. Pequenos detalhes que fazem toda a diferença.</p>
+    <div class="dicas-grid">
+      <div class="dica">
+        <div class="dica-num">01</div>
+        <h4>Horário certo</h4>
+        <p>O amanhecer e o entardecer são os melhores horários. Os peixes estão mais ativos e a temperatura é mais amena.</p>
+      </div>
+      <div class="dica">
+        <div class="dica-num">02</div>
+        <h4>Escolha da isca</h4>
+        <p>Use iscas naturais como minhoca, lambari ou camarão. Iscas artificiais funcionam melhor em águas limpas e transparentes.</p>
+      </div>
+      <div class="dica">
+        <div class="dica-num">03</div>
+        <h4>Respeite a piracema</h4>
+        <p>Durante o período de reprodução, não pesque! A piracema é fundamental para manter os estoques de peixe nos rios.</p>
+      </div>
+      <div class="dica">
+        <div class="dica-num">04</div>
+        <h4>Pesca e soltura</h4>
+        <p>Pratique o pesque e solte sempre que possível. Preserve a espécie e o ecossistema para as próximas gerações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPÉCIES -->
+<section class="especies" id="especies">
+  <div class="container">
+    <p class="section-label">Fauna aquática</p>
+    <h2 class="section-title">Espécies do sul</h2>
+    <p class="section-sub">Conheça os peixes mais comuns nos rios e lagoas da região sul do Brasil.</p>
+    <div class="especies-grid">
+      <div class="especie">
+        <span class="especie-emoji">🐟</span>
+        <h4>Traíra</h4>
+        <p>Peixes de rio, ótima briga na fisgada</p>
+      </div>
+      <div class="especie">
+        <span class="especie-emoji">🐠</span>
+        <h4>Tucunaré</h4>
+        <p>Caçador ativo, ideal para iscas artificiais</p>
+      </div>
+      <div class="especie">
+        <span class="especie-emoji">🐡</span>
+        <h4>Surubim</h4>
+        <p>O gigante dos rios, pesca noturna preferida</p>
+      </div>
+      <div class="especie">
+        <span class="especie-emoji">🎣</span>
+        <h4>Dourado</h4>
+        <p>O rei dos rios, força e velocidade incríveis</p>
+      </div>
+      <div class="especie">
+        <span class="especie-emoji">🦈</span>
+        <h4>Bagre</h4>
+        <p>Abundante, ótimo para pesca de fundo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="container">
+    <p class="section-label">Fale conosco</p>
+    <h2 class="section-title">Entre em contato</h2>
+    <div class="contato-grid">
+      <div class="contato-info">
+        <h3>Vamos conversar sobre pesca!</h3>
+        <p>Tem uma dúvida, quer compartilhar uma história ou indicar um ponto de pesca? Manda mensagem para a gente!</p>
+        <div class="contato-detalhe">📍 <div><strong>Localização</strong><br>Joinville, Santa Catarina</div></div>
+        <div class="contato-detalhe">📧 <div><strong>Email</strong><br>contato@pescadordosul.com.br</div></div>
+        <div class="contato-detalhe">📱 <div><strong>Instagram</strong><br>@pescadordosul</div></div>
+      </div>
+      <form onsubmit="enviarForm(event)">
+        <input type="text" placeholder="Seu nome" required>
+        <input type="email" placeholder="Seu email" required>
+        <select>
+          <option value="">Assunto...</option>
+          <option>Dúvida sobre pesca</option>
+          <option>Indicar um ponto de pesca</option>
+          <option>Parceria</option>
+          <option>Outro</option>
+        </select>
+        <textarea placeholder="Sua mensagem..."></textarea>
+        <button type="submit">Enviar mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>Pescador do Sul</strong>. Feito com paixão e paciência — assim como a pesca.</p>
+</footer>
+
+<script>
+function enviarForm(e) {
+  e.preventDefault();
+  alert('Mensagem enviada! Em breve entraremos em contato. 🎣');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
